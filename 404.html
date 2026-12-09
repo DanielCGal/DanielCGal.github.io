@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Game Over | Daniel C. Galam</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root { --amber:#ffb454; --pink:#ff5c8a; --cyan:#5ce1e6; --muted:#b0a8d2; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; text-align: center; color: #efe9ff; padding: 24px;
+      background: radial-gradient(900px 600px at 50% 40%, rgba(255,122,69,.14), transparent 60%), #0b0818;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+    }
+    body::after { content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px); }
+    .px { font-family: "Press Start 2P", monospace; }
+    h1 { font-size: clamp(28px, 7vw, 56px); color: var(--pink); margin: 0 0 18px; text-shadow: 0 0 24px rgba(255,92,138,.55); }
+    .code { font-size: 12px; color: var(--amber); margin: 0 0 26px; }
+    p { color: var(--muted); margin: 0 0 30px; line-height: 1.7; }
+    .count { font-size: 40px; color: var(--cyan); text-shadow: 0 0 20px rgba(92,225,230,.5); margin-bottom: 26px; }
+    a { display: inline-block; padding: 14px 22px; border-radius: 12px; text-decoration: none; font-weight: 600;
+      color: #1d0f05; background: linear-gradient(135deg, #ffc46e, var(--amber) 40%, #ff7a45);
+      box-shadow: 0 10px 30px -10px rgba(255,140,70,.7); }
+    .blink { animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="px">GAME OVER</h1>
+    <p class="code px">ERROR 404 · LEVEL NOT FOUND</p>
+    <p>This page doesn't exist (or it respawned somewhere else).</p>
+    <div class="count px" id="count">10</div>
+    <a href="/" class="px" style="font-size:12px">CONTINUE?<span class="blink"> ▶</span></a>
+  </main>
+  <script>
+    (function () {
+      var n = 10, el = document.getElementById("count");
+      var t = setInterval(function () {
+        n--; el.textContent = n;
+        if (n <= 0) { clearInterval(t); location.href = "/"; }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
