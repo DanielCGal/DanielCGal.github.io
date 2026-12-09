@@ -69,8 +69,8 @@
         print("I build full-stack web apps, 3D games and Rust systems.");
         print("Shipped: a Unity farming sim with a Gemini-powered AI advisor, a barangay");
         print("health records system, and a tamper-evident ledger in Rust (88 tests).");
-        print('Looking for: <span class="hl">Application / Full-Stack Developer</span> roles,');
-        print("growing into project management.");
+        print('Looking for: <span class="hl">Application/Web/Game Full-Stack Developer</span> roles,');
+        print("with the goal of growing into a Project Manager.");
       },
     },
     skills: {
