@@ -169,7 +169,7 @@ body.cursor-hidden #cursor, body.cursor-hidden #cursor-dot { opacity: 0; }
 .nav a {
   position: relative; display: flex; align-items: baseline; gap: 6px;
   padding: 8px 12px; border-radius: 10px; text-decoration: none;
-  color: var(--muted); font-weight: 500; font-size: 15px; transition: color 0.2s, background 0.2s;
+  color: var(--muted); font-weight: 500; font-size: 15px; white-space: nowrap; transition: color 0.2s, background 0.2s;
 }
 .nav a .num { font-family: var(--font-mono); font-size: 11px; color: var(--dim); transition: color 0.2s; }
 .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
@@ -727,11 +727,14 @@ body.party .pc-avatar .ring { animation-duration: 1s; }
 @keyframes hue { to { filter: hue-rotate(360deg) drop-shadow(0 0 28px rgba(255, 160, 80, 0.4)); } }
 
 /* ------------------------------ Responsive ------------------------------ */
-@media (max-width: 1080px) {
+@media (max-width: 1439px) {
+  .nav { gap: 2px; }
+  .nav a { font-size: 14px; padding: 8px 10px; }
   .nav a .num { display: none; }
+  .nav a.active::after { left: 10px; right: 10px; }
   .hud-btn .lbl { display: none; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .menu-btn { display: inline-flex; }
   .nav {
     position: fixed; top: calc(var(--hud-h) + 8px); left: 12px; right: 12px; margin: 0;
@@ -744,6 +747,8 @@ body.party .pc-avatar .ring { animation-duration: 1s; }
   .nav a .num { display: inline; }
   .nav a.active::after { left: 14px; right: auto; width: 24px; bottom: 6px; }
   .hud-tools { margin-left: auto; }
+}
+@media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .player-card { max-width: 460px; width: 100%; }
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
